@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/pallets/click",
+  "base_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "tasks": [
+    {
+      "task": "choice-normalizer",
+      "status": "package and baseline patch checks passed"
+    },
+    {
+      "task": "path-expand-user",
+      "status": "package and baseline patch checks passed"
+    },
+    {
+      "task": "group-command-aliases",
+      "status": "package and baseline patch checks passed"
+    },
+    {
+      "task": "option-envvar-splitter",
+      "status": "package and baseline patch checks passed"
+    },
+    {
+      "task": "echo-flush-control",
+      "status": "package and baseline patch checks passed"
+    }
+  ]
+}

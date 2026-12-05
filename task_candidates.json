@@ -1,0 +1,69 @@
+{
+  "repository": "https://github.com/pallets/click",
+  "base_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "track": "Coding Task Factory",
+  "status": "five task packages drafted; local checks pass, but Harbor container validation and organizer-format review are still required",
+  "tasks": [
+    {
+      "id": "choice-normalizer",
+      "title": "Allow a custom normalizer for Choice values",
+      "area": "src/click/types.py: Choice",
+      "behavior": "Add an optional normalizer callable so applications can normalize values beyond the current context/case rules. Return the original canonical choice after matching.",
+      "tests": [
+        "custom normalization accepts equivalent input",
+        "canonical choice is returned",
+        "document and test the behavior when multiple choices normalize to the same value",
+        "default behavior remains unchanged"
+      ]
+    },
+    {
+      "id": "path-expand-user",
+      "title": "Add opt-in home-directory expansion to Path",
+      "area": "src/click/types.py: Path",
+      "behavior": "Add a documented opt-in setting that expands a leading home-directory marker before path validation and conversion, while preserving today's default behavior.",
+      "tests": [
+        "opt-in expands the current user's home marker",
+        "default does not expand it",
+        "existence and type validation apply to the expanded path",
+        "pathlib path_type remains supported"
+      ]
+    },
+    {
+      "id": "group-command-aliases",
+      "title": "Support aliases for registered Group commands",
+      "area": "src/click/core.py: Group",
+      "behavior": "Allow a command to be invoked by one or more aliases while preserving its canonical name in help output and command listing.",
+      "tests": [
+        "canonical name invokes command",
+        "each alias invokes the same command",
+        "unknown commands remain errors",
+        "help and completion expose only the canonical name unless specified otherwise"
+      ]
+    },
+    {
+      "id": "option-envvar-splitter",
+      "title": "Allow a per-Option environment-variable splitter",
+      "area": "src/click/core.py: Parameter/Option value_from_envvar",
+      "behavior": "Allow multi-value options to specify a splitter for environment-variable values without requiring a custom ParamType subclass.",
+      "tests": [
+        "custom delimiter produces multiple values",
+        "default type splitter remains unchanged",
+        "single-value options remain unsplit",
+        "invalid converted values report normal parameter errors"
+      ]
+    },
+    {
+      "id": "echo-flush-control",
+      "title": "Allow callers to defer Click output flushing",
+      "area": "src/click/utils.py: echo and src/click/termui.py: secho",
+      "behavior": "Add flush=True to echo and secho to preserve current behavior by default, with flush=False allowing buffered writes.",
+      "tests": [
+        "flush=false writes without flushing text streams",
+        "default still flushes once",
+        "secho forwards the flush setting",
+        "empty output respects the flush setting"
+      ]
+    }
+  ]
+}
+
