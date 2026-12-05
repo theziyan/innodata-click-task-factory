@@ -1,3 +1,6 @@
+## Demo video
+
+[Watch our project demo on Vimeo](https://vimeo.com/1252905144?fl=ip&fe=ec)
 # Innodata AI Hackathon — Click task packages
 
 This folder contains a reusable, human-in-the-loop task-packaging workflow and five draft Harbor task packages for Track 1, all pinned to the same Click baseline.
